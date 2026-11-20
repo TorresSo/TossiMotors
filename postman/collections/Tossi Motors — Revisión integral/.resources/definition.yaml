@@ -1,0 +1,2 @@
+$kind: collection
+description: "H01 + E01–E30. Importar environment y configurar credenciales locales. Runner ordenado 00–08: crea registros temporales y los elimina, conserva precarga. Detiene el recorrido ante HTTP inesperado. Las altas iniciales/adicionales y recuperación se omiten por defecto; habilitar sus flags sólo en el escenario indicado. Ejecutar por solicitud con SELECT antes/después para demostrar persistencia. Guardado en environment (sin mezcla de scopes). Vaciar credenciales/JWT/tokens antes de exportar."

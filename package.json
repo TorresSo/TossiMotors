@@ -1,0 +1,51 @@
+{
+  "name": "tossi-motors-backend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Fundamentos del backend de Tossi Motors",
+  "type": "commonjs",
+  "main": "src/app.js",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "test": "jest --runInBand",
+    "test:watch": "jest --watch",
+    "check": "node scripts/check-syntax.js",
+    "db:check": "node scripts/check-db.js",
+    "test:sql": "node scripts/test-sql.js",
+    "test:auth:sql": "node scripts/test-auth-sql.js",
+    "test:vehicles:sql": "node scripts/test-vehicles-sql.js",
+    "test:categories:sql": "node scripts/test-categories-sql.js",
+    "test:contact:sql": "node scripts/test-contact-sql.js"
+  },
+  "jest": {
+    "roots": ["<rootDir>/tests"],
+    "testEnvironment": "node",
+    "clearMocks": true
+  },
+  "dependencies": {
+    "bcrypt": "6.0.0",
+    "dotenv": "18.0.3",
+    "express": "5.2.1",
+    "express-rate-limit": "8.7.0",
+    "express-validator": "7.3.2",
+    "helmet": "8.3.0",
+    "jsonwebtoken": "9.0.3",
+    "nodemailer": "10.0.10",
+    "sequelize": "6.37.8",
+    "tedious": "20.0.0",
+    "validator": "13.15.35"
+  },
+  "devDependencies": {
+    "jest": "30.5.2",
+    "supertest": "7.3.0"
+  },
+  "overrides": {
+    "sequelize": {
+      "uuid": "11.1.1"
+    }
+  }
+}

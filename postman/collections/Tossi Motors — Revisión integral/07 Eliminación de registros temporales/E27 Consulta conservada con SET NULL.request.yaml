@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{baseUrl}}/queries/{{queryId}}"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('HTTP 200', function () { pm.response.to.have.status(200); });
+      if (pm.response.code !== 200) pm.execution.setNextRequest(null);
+      const json = pm.response.json();
+      pm.test('Estructura', function () { pm.expect(json).to.have.property('data'); });
+      pm.test('Sin hashes ni recuperación', function () { pm.expect(pm.response.text()).to.not.match(/"(?:passwordHash|tokenHash|password|resetToken)"\s*:/); });
+      if (pm.response.code === 200) {
+      pm.test('Vínculo eliminado, consulta conservada', function () { pm.expect(json.data.vehicleId).to.eql(null); pm.expect(json.data.status).to.eql('ANSWERED'); });
+      }
+    language: text/javascript
+order: 2000

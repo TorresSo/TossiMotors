@@ -1,0 +1,18 @@
+$kind: http-request
+url: "{{baseUrl}}/auth/logout"
+method: POST
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+scripts:
+  - type: beforeRequest
+    code: pm.environment.set('previousAccessToken', pm.environment.get('token'));
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test('HTTP 204', function () { pm.response.to.have.status(204); });
+      if (pm.response.code !== 204) pm.execution.setNextRequest(null);
+      pm.test('Sin body', function () { pm.expect(pm.response.text()).to.eql(''); });
+    language: text/javascript
+order: 1000

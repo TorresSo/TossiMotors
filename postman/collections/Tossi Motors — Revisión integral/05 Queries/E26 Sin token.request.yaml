@@ -1,0 +1,18 @@
+$kind: http-request
+url: "{{baseUrl}}/queries"
+method: GET
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('HTTP 401', function () { pm.response.to.have.status(401); });
+      if (pm.response.code !== 401) pm.execution.setNextRequest(null);
+      const json = pm.response.json();
+      pm.test('Estructura', function () { pm.expect(json).to.have.property('error'); });
+      pm.test('Error seguro', function () { pm.expect(json.error).to.have.property('code'); pm.expect(json.error).to.have.property('requestId'); pm.expect(json.error).to.not.have.property('stack'); });
+      pm.test('Sin hashes ni recuperación', function () { pm.expect(pm.response.text()).to.not.match(/"(?:passwordHash|tokenHash|password|resetToken)"\s*:/); });
+      if (pm.response.code === 401) {
+      }
+    language: text/javascript
+order: 7000

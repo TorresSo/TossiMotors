@@ -1,0 +1,18 @@
+$kind: http-request
+url: "{{baseUrl}}/categories"
+method: GET
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('HTTP 200', function () { pm.response.to.have.status(200); });
+      if (pm.response.code !== 200) pm.execution.setNextRequest(null);
+      const json = pm.response.json();
+      pm.test('Estructura', function () { pm.expect(json).to.have.property('data'); });
+      pm.test('Sin hashes ni recuperación', function () { pm.expect(pm.response.text()).to.not.match(/"(?:passwordHash|tokenHash|password|resetToken)"\s*:/); });
+      if (pm.response.code === 200) {
+      pm.test('Sólo activas', function () { pm.expect(json.data.every(function (c) { return c.active; })).to.eql(true); });
+      }
+    language: text/javascript
+order: 1000

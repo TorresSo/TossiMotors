@@ -1,0 +1,20 @@
+node_modules/
+.env
+.env.*
+!.env.example
+coverage/
+frontend/dist/
+*.log
+.tmp/
+.postman/
+.DS_Store
+Thumbs.db
+
+# Archivos de base de datos y copias locales: no publicar datos ni credenciales.
+*.bak
+*.bacpac
+*.mdf
+*.ldf
+*.pfx
+*.pem
+*.key

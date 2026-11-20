@@ -1,0 +1,36 @@
+$kind: http-request
+url: "{{baseUrl}}/admin/users"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Demo",
+      "surname": "Administrador",
+      "email": "{{additionalAdminEmail}}",
+      "phone": "+54 11 1234 5678",
+      "password": "{{additionalAdminPassword}}"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+scripts:
+  - type: beforeRequest
+    code: if (pm.environment.get('runAdditionalAdmin') !== 'true') pm.execution.skipRequest();
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test('HTTP 201', function () { pm.response.to.have.status(201); });
+      if (pm.response.code !== 201) pm.execution.setNextRequest(null);
+      const json = pm.response.json();
+      pm.test('Estructura', function () { pm.expect(json).to.have.property('data'); });
+      pm.test('Sin hashes ni recuperación', function () { pm.expect(pm.response.text()).to.not.match(/"(?:passwordHash|tokenHash|password|resetToken)"\s*:/); });
+      if (pm.response.code === 201) {
+      pm.environment.set('additionalUserId', json.data.id);
+      pm.environment.set('runAdditionalAdmin', 'false');
+      }
+    language: text/javascript
+order: 4000

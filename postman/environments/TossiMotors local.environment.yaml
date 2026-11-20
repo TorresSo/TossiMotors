@@ -1,0 +1,48 @@
+name: TossiMotors local
+values:
+  - key: baseUrl
+    value: 'http://localhost:3000/api'
+  - key: adminEmail
+    value: ''
+  - key: adminPassword
+    value: ''
+  - key: token
+    value: ''
+  - key: previousAccessToken
+    value: ''
+  - key: userId
+    value: ''
+  - key: categoryId
+    value: ''
+  - key: vehicleId
+    value: ''
+  - key: queryId
+    value: ''
+  - key: generalQueryId
+    value: ''
+  - key: runId
+    value: ''
+  - key: profilePhone
+    value: ''
+  - key: businessPhone
+    value: ''
+  - key: additionalAdminEmail
+    value: ''
+  - key: additionalAdminPassword
+    value: ''
+  - key: additionalUserId
+    value: ''
+  - key: resetToken
+    value: ''
+  - key: newPassword
+    value: ''
+  - key: runInitialRegistration
+    value: 'false'
+  - key: runAdditionalAdmin
+    value: 'false'
+  - key: runBusinessCreate
+    value: 'false'
+  - key: runForgotPassword
+    value: 'false'
+  - key: runResetPassword
+    value: 'false'

@@ -1,0 +1,30 @@
+$kind: http-request
+description: No habilitar en el Runner sin configurar un transporte de pruebas. Un 202 no prueba entrega de correo.
+url: "{{baseUrl}}/auth/forgot-password"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "{{adminEmail}}"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: if (pm.environment.get('runForgotPassword') !== 'true') pm.execution.skipRequest();
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test('HTTP 202', function () { pm.response.to.have.status(202); });
+      if (pm.response.code !== 202) pm.execution.setNextRequest(null);
+      const json = pm.response.json();
+      pm.test('Estructura', function () { pm.expect(json).to.have.property('data'); });
+      pm.test('Sin hashes ni recuperación', function () { pm.expect(pm.response.text()).to.not.match(/"(?:passwordHash|tokenHash|password|resetToken)"\s*:/); });
+      if (pm.response.code === 202) {
+      pm.environment.set('runForgotPassword', 'false');
+      }
+    language: text/javascript
+order: 1000

@@ -1,0 +1,30 @@
+$kind: http-request
+url: "{{baseUrl}}/auth/register"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Demo",
+      "surname": "Administrador",
+      "email": "{{adminEmail}}",
+      "phone": "+54 11 1234 5678",
+      "password": "{{adminPassword}}"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('HTTP 409', function () { pm.response.to.have.status(409); });
+      if (pm.response.code !== 409) pm.execution.setNextRequest(null);
+      const json = pm.response.json();
+      pm.test('Estructura', function () { pm.expect(json).to.have.property('error'); });
+      pm.test('Error seguro', function () { pm.expect(json.error).to.have.property('code'); pm.expect(json.error).to.have.property('requestId'); pm.expect(json.error).to.not.have.property('stack'); });
+      pm.test('Sin hashes ni recuperación', function () { pm.expect(pm.response.text()).to.not.match(/"(?:passwordHash|tokenHash|password|resetToken)"\s*:/); });
+      if (pm.response.code === 409) {
+      }
+    language: text/javascript
+order: 3000

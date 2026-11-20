@@ -1,0 +1,30 @@
+$kind: http-request
+url: "{{baseUrl}}/queries"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Visitante Demo",
+      "email": "visitante@example.test",
+      "subject": "Consulta {{runId}}",
+      "message": "Consulta sintética para verificar persistencia."
+    }
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('HTTP 201', function () { pm.response.to.have.status(201); });
+      if (pm.response.code !== 201) pm.execution.setNextRequest(null);
+      const json = pm.response.json();
+      pm.test('Estructura', function () { pm.expect(json).to.have.property('data'); });
+      pm.test('Sin hashes ni recuperación', function () { pm.expect(pm.response.text()).to.not.match(/"(?:passwordHash|tokenHash|password|resetToken)"\s*:/); });
+      if (pm.response.code === 201) {
+      pm.environment.set('generalQueryId', json.data.id);
+      pm.test('PENDING inicial', function () { pm.expect(json.data.status).to.eql('PENDING'); });
+      }
+    language: text/javascript
+order: 1000
