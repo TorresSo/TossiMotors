@@ -6,7 +6,7 @@ El [checklist de entrega](docs/first-delivery-checklist.md) distingue lo comprob
 
 ## Continuar en otra computadora
 
-Seguí [la guía de traslado y estado actual](docs/continuar-en-laptop.md). Etapas 01–06 implementadas; etapa 07 en curso, con verificación específica pendiente. Los scripts de `database/` permiten crear una base nueva con precarga; GitHub no contiene las credenciales ni los datos locales de usuarios/consultas.
+Seguí [la guía de traslado y estado actual](docs/continuar-en-laptop.md). Etapas 01–10 trabajadas; la [etapa 10](docs/frontend-stage-10.md) registra el paquete docente local y sus límites de instalación. Los scripts de `database/` permiten crear una base nueva con precarga; GitHub no contiene las credenciales ni los datos locales de usuarios/consultas.
 
 ## 1. Requisitos
 
@@ -69,7 +69,7 @@ Seguir [database-installation.md](docs/database-installation.md), con comprobaci
 
 **Si TossiMotors ya existe, no repetir este recorrido.** Conservarla y usar lecturas. `-d` no reemplaza los `USE [TossiMotors]` internos. No hay `sequelize.sync` ni alteración automática.
 
-La precarga es sintética, utiliza placeholders HTTPS y no crea usuarios. E23 devuelve 409 cuando institucional ya existe. La moneda comercial sigue pendiente de acuerdo; las imágenes no son fotos verificadas del stock.
+La precarga es ficticia y no crea usuarios. Incluye veinte fotografías ilustrativas del modelo, versión y año publicados, con fuentes en `frontend/src/lib/car-photo-manifest.json` y copia local en `frontend/public/cars/`. Los seis 0 km usan imágenes de salón o publicidad. Los precios de esta simulación se muestran en pesos argentinos. Las fotos no corresponden a la unidad exacta. E23 devuelve 409 cuando institucional ya existe.
 
 ## 5. Ejecutar
 

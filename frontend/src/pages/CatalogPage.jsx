@@ -45,7 +45,7 @@ export default function CatalogPage() {
       <ResourceState resource={categories} label="las categorías" />
       <div className="results-toolbar"><div><h2>{vehicles.meta ? `${vehicles.meta.total} vehículos encontrados` : 'Nuestro catálogo'}</h2><button className="text-button" onClick={clear}>Limpiar filtros</button></div>
         <label>Ordenar por<select value={`${params.get('sortBy')}:${params.get('sortOrder')}`} onChange={(event) => { const [sortBy, sortOrder] = event.target.value.split(':'); update({ sortBy, sortOrder }); }}>{SORT_OPTIONS.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
-      </div><p className="muted small">Importes sin moneda especificada.</p>
+      </div><p className="muted small">Precios en pesos argentinos.</p>
       <ResourceState resource={vehicles} label="los vehículos" />
       {vehicles.data && (vehicles.data.length ? <div className="vehicle-grid">{vehicles.data.map((vehicle) => <VehicleCard key={vehicle.id} vehicle={vehicle} catalogSearch={query} />)}</div> : <div className="state-box empty" role="status"><span className="empty-symbol" aria-hidden="true">⌕</span><h2>No encontramos vehículos</h2><p>Probá otra búsqueda o limpiá los filtros para ver el catálogo.</p><button onClick={clear}>Limpiar filtros</button></div>)}
       {vehicles.meta && vehicles.meta.total > 0 && <nav className="pagination" aria-label="Paginación del catálogo"><button className="secondary" disabled={page <= 1} onClick={() => update({ page: page - 1 })}>Anterior</button><span aria-live="polite">Página {page} de {pages}</span><button className="secondary" disabled={page >= pages} onClick={() => update({ page: page + 1 })}>Siguiente</button></nav>}

@@ -235,3 +235,19 @@ E08–E12: panel completo de categorías, formulario compartido de alta/edición
 ## Segunda entrega — etapa 06 (19/11/2026)
 
 E15–E21 conectados a panel de vehículos, menú lateral y formulario compartido B4. Galería omitida/reemplazada y controles independientes. Evidencia: 40 pruebas frontend, 320 backend, check/build; HTTP/SQL con vehículo 39 y categoría 23 temporales eliminados. Consulta 6 conservada PENDING con vehicleId=null; S3/S4 y mensaje verificados. Recorrido visual manual pendiente. [Guía y resultados](frontend-stage-06.md).
+
+## Segunda entrega — etapa 07 (20/11/2026)
+
+E22–E29: bandeja con filtro, paginación, estado explícito y borrado confirmado; formulario institucional con POST ante 404 y PATCH ante registro existente. Evidencia en esta laptop: 44 pruebas frontend y build; HTTP/SQL S5/S6 en `TossiMotors_tpo_test` con consultas, categoría, vehículo y administrador temporales limpiados; conteos de filas antes/después iguales. Alta institucional sin registro cubierta con dobles; recorrido visual y recepción SMTP pendientes. [Detalle y reproducción](frontend-stage-07.md).
+
+## Segunda entrega — etapa 08 (20/11/2026)
+
+Cinco láminas contrastadas con Inicio, catálogo, ficha y panel. Navegador a 1440×900, 390×844 y anchos intermedios sin overflow; seis estados de la lámina 5 reproducidos, incluida caída temporal y recuperación. Veinte URL HTTPS de marcadores respondieron 200, pero siguen pendientes fotos identificables y moneda. Galería/API sin cambios; cabeceras locales y etiquetas de foto corregidas. 44 pruebas frontend y build aprobados; datos temporales limpiados. [Evidencia y decisiones](frontend-stage-08.md).
+
+## Segunda entrega — etapa 09 (20/11/2026)
+
+Revisión integral H01 y E01–E30 en esta laptop. [Registro único de pantalla, acción, evidencia y estado](frontend-stage-09.md). S5 persistió tras reinicio; S8 confirmó 20 precargas y cero relaciones rotas. Recepción SMTP y E23 SQL sobre base sin seed pendientes.
+
+## Segunda entrega — etapa 10 (20/11/2026)
+
+Paquete docente local con las siete piezas, proyectos separados y manual Windows. ZIP extraído y comprobado; instalación de dependencias, pruebas y build aprobados desde la copia. Instalación SQL en base nueva, SMTP real y ensayo del compañero pendientes. [Índice, evidencia y límites](frontend-stage-10.md).

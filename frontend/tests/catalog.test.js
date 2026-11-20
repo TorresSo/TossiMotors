@@ -22,7 +22,7 @@ test('cambiar un filtro o el orden reinicia la página; paginar conserva filtros
 test('URL inválida se normaliza a parámetros públicos válidos y conserva false', () => {
   const params = catalogParams('active=false&token=secret&q=++&page=-1&categoryId=-2&available=false&condition=invalid&limit=500&sortBy=foo');
   assert.deepEqual(Object.fromEntries(params), { available: 'false', page: '1', limit: '9', sortBy: 'id', sortOrder: 'asc' });
-  assert.equal(formatPrice('28000000.00'), '28.000.000,00');
+  assert.equal(formatPrice('28000000.00'), '$ 28.000.000');
 });
 test('E08, E13, E14 y E22 jamás adjuntan Bearer, aunque haya un token disponible al cliente', async () => {
   const calls = [];

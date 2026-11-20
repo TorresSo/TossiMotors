@@ -15,7 +15,7 @@ function VehicleDetail({ vehicle }) {
       <section className="description"><h2>Descripción</h2><p>{vehicle.description}</p></section>
     </div>
     <div className="vehicle-facts"><p className="eyebrow">{vehicle.category.name}</p><h1>{vehicle.name}</h1><p className="reference">Publicación #{vehicle.id}</p>
-      <p className="price detail-price">{formatPrice(vehicle.price)}</p><p className="muted small">Importe sin moneda especificada.</p><p className={`availability ${vehicle.available ? 'available' : ''}`}>{vehicle.available ? 'Disponible' : 'No disponible'}</p>
+      <p className="price detail-price">{formatPrice(vehicle.price)}</p><p className={`availability ${vehicle.available ? 'available' : ''}`}>{vehicle.available ? 'Disponible' : 'No disponible'}</p>
       <dl className="technical-data">{facts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
       <div className="visit-card"><h2>Conocé nuestro comercio</h2><p>Encontrá nuestros datos y horarios para planificar tu visita.</p><Link className="button" to="/nosotros">Ver datos del comercio →</Link></div>
       <QueryForm key={vehicle.id} vehicle={vehicle} />

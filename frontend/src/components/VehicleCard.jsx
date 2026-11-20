@@ -8,7 +8,7 @@ export default function VehicleCard({ vehicle, catalogSearch = '' }) {
     </Link>
     <div className="card-body"><p className="card-category">{vehicle.category.name}</p>
       <h3><Link to={vehicleUrl(vehicle.id, catalogSearch)}>{vehicle.name}</Link></h3>
-      <p className="vehicle-summary">{vehicle.year} <span>·</span> {vehicle.fuelType} <span>·</span> {vehicle.transmission}</p>
+      <p className="vehicle-summary">{vehicle.year} <span>·</span> {vehicle.fuelType} <span>·</span> {vehicle.transmission}{vehicle.condition === 'USED' && <> <span>·</span> <strong>{Number(vehicle.mileage).toLocaleString('es-AR')} km</strong></>}</p>
       <p className="price">{formatPrice(vehicle.price)}</p>
       <div className="card-bottom"><span className={`availability ${vehicle.available ? 'available' : ''}`}>{vehicle.available ? 'Disponible' : 'No disponible'}</span>
         <Link to={vehicleUrl(vehicle.id, catalogSearch)}>Ver detalle <span aria-hidden="true">↗</span></Link></div>

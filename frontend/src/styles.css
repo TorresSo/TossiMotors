@@ -14,7 +14,8 @@ a { color: #075fd6; text-underline-offset: 5px; }
 .header-inner nav a.active,.header-inner nav a[aria-current='page'] { color: white; border-bottom-color: #2181ff; }
 main { flex: 1; min-width: 0; }
 .menu-toggle,.filter-toggle { display: none; }
-.hero { position: relative; isolation: isolate; color: white; background: #26333c url('https://images.unsplash.com/photo-1701384064089-df2f8b9009a8?auto=format&fit=crop&w=2000&q=85') center 55% / cover; }
+.hero { position: relative; isolation: isolate; color: white; background: #26333c url('./assets/golf-rain-hero.png') center 55% / cover; }
+.hero-home { background-image: url('./assets/golf-rain-hero.png'); background-position: 65% center; }
 .hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg,rgba(10,20,29,.93),rgba(10,20,29,.63) 45%,rgba(10,20,29,.12)); }
 .hero-content { padding-block: 84px 96px; }
 .eyebrow { color: #075fd6; font-size: 12px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; margin: 0 0 12px; }
@@ -48,8 +49,11 @@ button:disabled { opacity: .45; cursor: default; }
 .vehicle-card { min-width: 0; background: white; border: 1px solid #dce3eb; border-radius: 6px; overflow: hidden; transition: box-shadow .15s; }
 .vehicle-card:hover { box-shadow: 0 8px 24px #182b4212; }
 .card-image-link { display: block; position: relative; color: inherit; text-decoration: none; }
-.vehicle-image { aspect-ratio: 3/2; background: #e6ebef; overflow: hidden; }
+  .vehicle-image { position: relative; aspect-ratio: 3/2; background: #e6ebef; overflow: hidden; }
 .vehicle-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .photo-disclaimer { position: absolute; left: 10px; bottom: 10px; padding: 4px 7px; border-radius: 3px; background: #111c27c9; color: white; font-size: 11px; line-height: 1.2; }
+  .photo-credits-link { display: inline-block; margin-top: 24px; }
+  .photo-credits li { margin: 12px 0; }
 .image-fallback { display: grid; place-items: center; background: linear-gradient(155deg,#e7edf2,#d5dee6); color: #52677b; text-align: center; }
 .image-fallback>div { display: grid; justify-items: center; width: 100%; padding: 20px; gap: 16px; font-size: 13px; }
 .image-fallback svg { width: 52%; max-width: 200px; opacity: .65; }
@@ -59,6 +63,7 @@ button:disabled { opacity: .45; cursor: default; }
 .card-body h3 a { color: inherit; text-decoration: none; }
 .vehicle-summary { color: #586575; font-size: 13px; margin: 0 0 20px; }
 .vehicle-summary span { padding-inline: 4px; }
+.vehicle-summary strong { display: inline-block; margin-top: 3px; padding: 3px 7px; border-radius: 4px; background: #e8f1ff; color: #0b4d9f; font-size: 13px; white-space: nowrap; }
 .price { font-size: 24px; font-weight: 700; line-height: 1.1; margin: 12px 0; overflow-wrap: anywhere; }
 .card-bottom { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 13px; }
 .card-bottom a { padding-block: 10px; white-space: nowrap; text-decoration: none; }
@@ -128,6 +133,7 @@ input,select { font: inherit; color: #344458; width: 100%; min-width: 0; border:
   .hero h1 { font-size: 43px; letter-spacing: -1px; }
   .hero p:not(.eyebrow) { font-size: 17px; }
   .hero::before { background: linear-gradient(90deg,#0a141de8,#0a141d66); }
+  .hero-home { background-position: 82% center; }
   .hero-compact .hero-content { padding-block: 38px 50px; }
   .hero-compact h1 { font-size: 35px; }
   .section { padding-block: 36px; }
@@ -203,5 +209,5 @@ textarea { display: block; resize: vertical; min-height: 140px; width: 100%; fon
 .admin-vehicle-row h2 { font-size: 1.15rem; margin: 0; }
 .admin-vehicle-row .vehicle-image { aspect-ratio: 4/3; }
 @media(max-width: 900px) { .admin-shell { grid-template-columns: 1fr; } .admin-heading .account-links { flex-direction: row; } .vehicle-form-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
-@media(max-width: 560px) { .vehicle-form-grid { grid-template-columns: 1fr; } .admin-vehicle-row { grid-template-columns: 85px minmax(0,1fr); gap: 12px; } .admin-vehicle-row > a { grid-column: 2; } .vehicle-actions button { margin: 8px 8px 0 0; } }
+@media(max-width: 560px) { .vehicle-form-grid { grid-template-columns: 1fr; } .admin-vehicle-row { grid-template-columns: 85px minmax(0,1fr); gap: 12px; align-items: start; } .admin-vehicle-row > a { grid-column: 2; } .vehicle-actions button { margin: 8px 8px 0 0; } }
 .admin-heading .account-links a.active { background: #0878f9; border-radius: 6px; padding: 8px; }

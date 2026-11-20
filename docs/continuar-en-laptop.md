@@ -4,12 +4,11 @@ Actualizado: 20/11/2026. Backend en la raíz; React/Vite en frontend; SQL Server
 
 ## Estado del trabajo
 
-- Etapas 01–06 implementadas. La documentación de cada etapa distingue pruebas reales, dobles y comprobaciones visuales manuales pendientes.
-- Etapa 07 EN CURSO: se agregaron QueryActions (cambio explícito de estado y borrado confirmado), filtro de estado de bandeja, BusinessForm y AdminBusinessPage (alta ante 404, edición ante registro existente). Layout vuelve a leer los datos públicos después de guardar información institucional.
-- Antes del traslado pasaron las 40 pruebas frontend existentes y el build. Eso NO acredita la etapa 07 completa: faltan sus pruebas específicas y recorrido HTTP/SQL S5/S6. No marcarla terminada ni comenzar etapa 08 al retomar.
-- Backend: última ejecución completa aprobó 320 pruebas, 9 integraciones opcionales omitidas. La etapa 07 no modifica backend.
-- Pendientes anteriores: comprobación visual en navegador/móvil, fotos definitivas, moneda acordada y SMTP/recepción real. El usuario había optado por pruebas visuales manuales en esta PC; revisar disponibilidad en la nueva.
-- Los IDs históricos de docs son de esta PC: vehículo 39 y categoría 23 eliminados; consulta 6 conservada sin vehículo. Una instalación desde seed tendrá IDs/datos distintos.
+- Etapas 01–10 trabajadas. La documentación de cada etapa distingue pruebas reales, dobles y comprobaciones pendientes. [Etapa 07](frontend-stage-07.md): bandeja e institucional verificadas con HTTP/SQL S5/S6. [Etapa 08](frontend-stage-08.md): cinco láminas y experiencia móvil revisadas. [Etapa 09](frontend-stage-09.md): revisión integral actual, suites SQL, dos sesiones, S5 con reinicio y S8. [Etapa 10](frontend-stage-10.md): paquete docente local probado desde copia extraída. Etapa 11 aún no iniciada.
+- Backend: última ejecución completa aprobó 320 pruebas, 9 integraciones opcionales omitidas. Las etapas 07–10 no modificaron el código del backend.
+- Actualización visual: las veinte unidades de muestra tienen fotografías ilustrativas de su modelo con copia local y créditos; los precios ficticios se muestran en pesos argentinos y el kilometraje aparece en las tarjetas de usados. Las fotos exactas de cada unidad siguen pendientes si el equipo quiere sustituir las ilustrativas.
+- Pendientes: SMTP/recepción real, E23 con SQL sobre una base nueva sin precarga y resultado del ensayo del compañero. La etapa 10 preparó el ZIP; el usuario indicó que lo compartirá.
+- Los IDs históricos de docs son de la PC anterior: vehículo 39 y categoría 23 eliminados; consulta 6 conservada sin vehículo. En esta laptop los IDs temporales de etapa 07 fueron consulta 3/4, categoría 6 y vehículo 22, todos limpiados. Una instalación desde seed tendrá IDs/datos distintos.
 
 ## Qué viaja y qué no
 
@@ -80,7 +79,7 @@ npm --prefix frontend run build
 
 ## Mensaje para retomar en Codex
 
-> Leé AGENTS.md, docs/continuar-en-laptop.md y docs/prompts-entrega-2.md. Retomá únicamente la etapa 07 desde el estado actual. Las pantallas están escritas, pero faltan pruebas específicas de consultas e institucional y recorrido HTTP/SQL S5/S6. Verificá la base efectiva antes de escribir; no borres BusinessInfo para forzar el alta. Probá el alta en escenario vacío con dobles o una base preparada. Conservá las etapas 01–06. Comprobá actualización de Contacto y pie, estados explícitos y borrado confirmado. No des por probada la recepción SMTP ni el recorrido visual.
+> Leé AGENTS.md, docs/continuar-en-laptop.md, docs/frontend-stage-09.md, docs/frontend-stage-10.md y docs/prompts-entrega-2.md. El ZIP de la etapa 10 está en outputs fuera del repositorio y el usuario lo compartirá con su compañero. Verificá la base efectiva antes de escribir. Conservá las etapas 01–10 y no des por probados SMTP, instalación SQL nueva ni el ensayo del compañero. Si el usuario pide avanzar, seguí únicamente la etapa 11.
 
 ## Guardar avances entre computadoras
 

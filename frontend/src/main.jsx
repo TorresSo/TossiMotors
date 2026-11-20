@@ -7,6 +7,7 @@ import AboutPage from './pages/AboutPage.jsx';
 import CatalogPage from './pages/CatalogPage.jsx';
 import VehiclePage from './pages/VehiclePage.jsx';
 import ContactPage from './pages/ContactPage.jsx';
+import PhotoCreditsPage from './pages/PhotoCreditsPage.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 import { AuthProvider, RequireAdmin } from './auth/AuthContext.jsx';
 import { AdminLayout, AdminIndex, AdminQueriesPage, AdminQueryPage } from './pages/AdminQueriesPage.jsx';
@@ -24,6 +25,7 @@ createRoot(document.getElementById('root')).render(
       <Route path="vehiculos" element={<CatalogPage />} />
       <Route path="vehiculos/:id" element={<VehiclePage />} />
       <Route path="contacto" element={<ContactPage />} />
+      <Route path="creditos-fotos" element={<PhotoCreditsPage />} />
       <Route path="registro" element={<RegisterPage />} /><Route path="recuperar" element={<ForgotPasswordPage />} /><Route path="restablecer" element={<ResetPasswordPage />} />
       <Route path="ingresar" element={<LoginPage />} />
       <Route element={<RequireAdmin />}><Route path="admin" element={<AdminLayout />}>

@@ -91,9 +91,9 @@ SELECT id, userId, createdAt, expiresAt, usedAt, revokedAt,
             WHEN expiresAt <= SYSDATETIMEOFFSET() THEN 'EXPIRED' ELSE 'PENDING' END AS verificationState
 FROM dbo.PasswordResetTokens WHERE userId = @userId ORDER BY id DESC;
 
--- S8: cantidad total y precargas identificables por el texto sintético del seed.
+-- S8: cantidad total y precargas identificables por la descripción del seed.
 SELECT COUNT(*) AS vehicleCount,
-       SUM(CASE WHEN description LIKE N'Unidad de demostración:%' THEN 1 ELSE 0 END) AS seededVehicleCount
+       SUM(CASE WHEN description LIKE N'%coordinar una visita.%' THEN 1 ELSE 0 END) AS seededVehicleCount
 FROM dbo.Vehicles;
 SELECT COUNT(*) AS vehiclesWithoutImage FROM dbo.Vehicles AS v
 WHERE NOT EXISTS (SELECT 1 FROM dbo.VehicleImages AS i WHERE i.vehicleId = v.id);

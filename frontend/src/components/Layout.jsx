@@ -36,6 +36,7 @@ export default function Layout() {
       <p className="brand">{business.data?.businessName || 'Información del comercio'}</p>
       <ResourceState resource={business} label="los datos del comercio" />
       <BusinessDetails business={business.data} />
+      <Link className="photo-credits-link" to="/creditos-fotos">Créditos de fotografías</Link>
     </div></footer>
   </>;
 }

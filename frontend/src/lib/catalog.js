@@ -32,7 +32,7 @@ export function changeCatalog(input, changes) {
 export const catalogUrl = (params = '') => `/vehiculos?${catalogParams(params)}`;
 export const vehicleUrl = (id, params = '') => `/vehiculos/${id}?${catalogParams(params)}`;
 export const conditionLabel = (condition) => condition === 'ZERO_KM' ? '0 km' : 'Usado';
-export const formatPrice = (price) => Number(price).toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+export const formatPrice = (price) => `$ ${Number(price).toLocaleString('es-AR', { maximumFractionDigits: 0 })}`;
 export function isPlaceholder(src) {
   try { return ['placehold.co', 'via.placeholder.com'].includes(new URL(src).hostname); }
   catch { return false; }

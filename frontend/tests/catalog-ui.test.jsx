@@ -7,6 +7,7 @@ import CatalogPage from '../src/pages/CatalogPage.jsx';
 import VehiclePage from '../src/pages/VehiclePage.jsx';
 import BusinessDetails from '../src/components/BusinessDetails.jsx';
 import VehicleImage from '../src/components/VehicleImage.jsx';
+import VehicleCard from '../src/components/VehicleCard.jsx';
 import { publicApi } from '../src/api/public.js';
 
 const unit = { id: 17, name: 'Toyota Yaris XS', categoryId: 16, category: { id: 16, name: 'Hatchback' }, condition: 'ZERO_KM', available: true, year: 2026, fuelType: 'Nafta', transmission: 'Manual', mileage: 0, price: '28000000.00', description: 'Unidad sintética de prueba', images: [{ id: 30, imageUrl: 'https://example.test/yaris.jpg' }, { id: 31, imageUrl: 'https://example.test/yaris-side.jpg' }] };
@@ -77,13 +78,18 @@ test('ficha muestra datos técnicos, cambia fotografía y mantiene texto ante im
   const user = userEvent.setup(); mount('/vehiculos/17');
   await screen.findByText('Publicación #17');
   for (const label of ['Categoría', 'Condición', 'Año', 'Kilometraje', 'Combustible', 'Transmisión']) expect(screen.getByText(label)).toBeTruthy();
-  expect(screen.getByText('28.000.000,00')).toBeTruthy();
+  expect(screen.getByText('$ 28.000.000')).toBeTruthy();
   await user.click(screen.getByRole('button', { name: 'Ver fotografía 2' }));
   const main = screen.getByRole('img', { name: 'Toyota Yaris XS', exact: true });
   expect(main.getAttribute('src')).toContain('yaris-side.jpg');
   fireEvent.error(main);
   expect(screen.getByRole('img', { name: 'Fotografía no disponible de Toyota Yaris XS' })).toBeTruthy();
   expect(screen.getByRole('heading', { name: 'Toyota Yaris XS' })).toBeTruthy();
+});
+
+test('tarjeta de usado muestra kilometraje junto a año, combustible y transmisión', () => {
+  render(<MemoryRouter><VehicleCard vehicle={{ ...unit, condition: 'USED', mileage: 38000 }} /></MemoryRouter>);
+  expect(screen.getByText('38.000 km')).toBeTruthy();
 });
 
 test('404 de ficha deja un enlace de regreso con filtros', async () => {
