@@ -9,7 +9,7 @@ Este manual usa únicamente el paquete `TossiMotors-entrega-2`. Su estructura es
 - Login de **autenticación SQL Server** con permisos de lectura y escritura sobre la base de la aplicación. La sesión Windows usada por SSMS/sqlcmd no sustituye `DB_USER` y `DB_PASSWORD`.
 - Para demostrar recuperación de contraseña: servidor SMTP y casilla de prueba a la que se pueda acceder. Sin ambos, el resto de la app funciona, pero la recepción no queda demostrada.
 
-Descomprimí el ZIP en una carpeta elegida por vos. En los comandos siguientes, reemplazá `C:\TossiMotors-entrega-2` por esa ruta. Usá PowerShell. No copies `.env` de otra computadora ni compartas contraseñas o tokens.
+Si recibiste el ZIP, descomprimilo en una carpeta elegida por vos. Los comandos siguientes usan `C:\TossiMotors-entrega-2` como ejemplo. Si recibiste acceso al repositorio de GitHub, seguí primero [Instalar desde GitHub](entrega-github.md): allí el backend está en la raíz del repositorio. No copies `.env` de otra computadora ni compartas contraseñas o tokens.
 
 ## 2. Instalar dependencias
 
@@ -83,7 +83,7 @@ Abrí `http://127.0.0.1:5173`. `http://127.0.0.1:3000/api/health` debe responder
 
 ## 6. Primer administrador y primera consulta
 
-En una base **sin usuarios**, abrí **Ingresar → Registrar primer administrador** y completá tus propios datos. Después, ingresá con ese correo y contraseña. Si la base **ya tiene usuarios**, no uses el registro inicial: ingresá con un ADMIN existente; sólo un ADMIN autenticado puede crear más cuentas desde **Alta de administrador**. No hay usuario ni clave predeterminados en el paquete.
+En una base **sin usuarios**, abrí directamente `http://127.0.0.1:5173/registro` y completá tus propios datos. Después, ingresá en `/ingresar` con ese correo y contraseña. El registro inicial no se anuncia en el login habitual. Si la base **ya tiene usuarios**, ingresá con un ADMIN existente; sólo un ADMIN autenticado puede crear más cuentas desde **Alta de administrador**. No hay usuario ni clave predeterminados en el paquete.
 
 Para comprobar la primera consulta:
 

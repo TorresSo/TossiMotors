@@ -9,9 +9,10 @@ import { useAuth } from '../auth/AuthContext.jsx';
 export default function Layout() {
   const auth = useAuth();
   const business = useResource(getBusiness);
-  useEffect(() => { const refresh = () => business.retry(); window.addEventListener('tossi:business-updated', refresh); return () => window.removeEventListener('tossi:business-updated', refresh); }, [business.retry]);
+  useEffect(() => { const refresh = () => business.retry(); window.addEventListener('tossi:business-updated', refresh); window.addEventListener('focus', refresh); return () => { window.removeEventListener('tossi:business-updated', refresh); window.removeEventListener('focus', refresh); }; }, [business.retry]);
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
+  useEffect(() => { business.retry(); }, [location.pathname, business.retry]);
   useEffect(() => { if (business.data) document.title = business.data.businessName; }, [business.data]);
   useEffect(() => { setMenuOpen(false); window.scrollTo(0, 0); }, [location.pathname, location.search]);
   const condition = new URLSearchParams(location.search).get('condition');

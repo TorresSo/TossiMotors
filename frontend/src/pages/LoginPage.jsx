@@ -25,6 +25,6 @@ export default function LoginPage() {
     {auth.notice && <p role="status" className="session-notice">{auth.notice}</p>}<form noValidate onSubmit={submit} aria-busy={busy}>{[['email', 'Email'], ['password', 'Contraseña']].map(([field, label]) => <div className="form-field" key={field}>
       <label htmlFor={`login-${field}`}>{label}</label><input id={`login-${field}`} name={field} type={field === 'password' ? 'password' : 'email'} value={values[field]} autoComplete={field === 'password' ? 'current-password' : 'username'} required readOnly={busy} aria-invalid={!!errors[field]} aria-describedby={errors[field] ? `login-${field}-error` : undefined} onChange={(event) => setValues((current) => ({ ...current, [field]: event.target.value }))} />
       {errors[field] && <p id={`login-${field}-error`} className="field-error" role="alert">{errors[field]}</p>}
-    </div>)}{failure && <p role="alert" className="field-error">{failure}</p>}<button disabled={busy}>{busy ? 'Ingresando…' : 'Ingresar'}</button></form><nav className="account-links" aria-label="Acceso a la cuenta"><Link to="/recuperar">Recuperar contraseña</Link><Link to="/registro">Registrar primer administrador</Link></nav>
+    </div>)}{failure && <p role="alert" className="field-error">{failure}</p>}<button disabled={busy}>{busy ? 'Ingresando…' : 'Ingresar'}</button></form><nav className="account-links" aria-label="Acceso a la cuenta"><Link to="/recuperar">Recuperar contraseña</Link></nav>
   </div></div>;
 }

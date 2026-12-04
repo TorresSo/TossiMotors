@@ -1,6 +1,6 @@
 # Tossi Motors — segunda entrega
 
-Abrí primero `docs/entrega-2-manual-instalacion.md`. Este paquete contiene proyectos separados en `backend/` y `frontend/`, más SQL y documentación. No incluye `.env`, usuarios, contraseñas, tokens, dependencias instaladas ni datos de la laptop de ensayo.
+Para clonar el repositorio, abrí primero [Instalar desde GitHub](entrega-github.md). En el ZIP, abrí [el manual de instalación](entrega-2-manual-instalacion.md). El ZIP contiene proyectos separados en `backend/` y `frontend/`; en GitHub el backend está en la raíz y el frontend en `frontend/`. Ambos incluyen `database/` y `docs/`. No incluyen `.env`, usuarios, contraseñas, tokens, dependencias instaladas ni datos de la laptop de ensayo.
 
 | Pieza del TPO | Archivo o carpeta |
 |---|---|

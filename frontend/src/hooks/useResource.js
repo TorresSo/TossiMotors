@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 export default function useResource(loader) {
   const [attempt, setAttempt] = useState(0);
   const [state, setState] = useState({ loading: true });
@@ -10,5 +10,6 @@ export default function useResource(loader) {
       .catch((error) => { if (!controller.signal.aborted) setState({ error, loading: false }); });
     return () => controller.abort();
   }, [loader, attempt]);
-  return { ...state, retry: () => setAttempt((value) => value + 1) };
+  const retry = useCallback(() => setAttempt((value) => value + 1), []);
+  return { ...state, retry };
 }

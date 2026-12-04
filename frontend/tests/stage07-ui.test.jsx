@@ -69,7 +69,7 @@ test('cambio explícito a READ, ANSWERED y PENDING; borrado con confirmación', 
     await waitFor(() => expect(screen.getByText(`${{ READ: 'Leída', ANSWERED: 'Respondida', PENDING: 'Pendiente' }[status]} · ${status}`)).toBeTruthy());
     expect(api.request).toHaveBeenLastCalledWith('/queries/41/status', expect.objectContaining({ access: 'bearer', method: 'PATCH', body: { status }, expectedStatus: 200 }));
   }
-  expect(screen.getByText(/esta acción no envía un correo/i)).toBeTruthy();
+  expect(screen.getByText(/Cambiar el estado no envía un correo/i)).toBeTruthy();
   await user.click(screen.getByRole('button', { name: 'Eliminar consulta' }));
   expect(api.request.mock.calls.some(([, options]) => options.method === 'DELETE')).toBe(false);
   await user.click(screen.getByRole('button', { name: 'Cancelar' }));
@@ -107,4 +107,13 @@ test('alta institucional usa POST sólo cuando GET responde 404 y valida obligat
   await user.click(screen.getByRole('button', { name: 'Guardar información' }));
   await screen.findByText(/Información guardada/);
   expect(api.request).toHaveBeenCalledWith('/admin/business', expect.objectContaining({ access: 'bearer', method: 'POST', expectedStatus: 201 }));
+});
+
+test('redactar respuesta prepara correo sin enviar ni cambiar estado', async () => {
+  const user=userEvent.setup(); api.request.mockResolvedValue({data:general}); mount('/admin/consultas/41');
+  await screen.findByLabelText('Tu respuesta'); expect(screen.getByRole('button',{name:'Enviar'}).disabled).toBe(true);
+  await user.type(screen.getByLabelText('Tu respuesta'),'Hola, podemos coordinar una visita.');
+  const link=screen.getByRole('link',{name:'Enviar'});const url=new URL(link.getAttribute('href'));
+  expect(url.protocol).toBe('mailto:');expect(decodeURIComponent(url.pathname)).toBe(general.email);expect(url.searchParams.get('body')).toBe('Hola, podemos coordinar una visita.');expect(url.searchParams.get('subject')).toBe(`Re: ${general.subject}`);
+  expect(api.request.mock.calls.every(([,options])=>!options.method)).toBe(true);
 });

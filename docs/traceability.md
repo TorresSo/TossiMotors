@@ -251,3 +251,7 @@ Revisión integral H01 y E01–E30 en esta laptop. [Registro único de pantalla,
 ## Segunda entrega — etapa 10 (20/11/2026)
 
 Paquete docente local con las siete piezas, proyectos separados y manual Windows. ZIP extraído y comprobado; instalación de dependencias, pruebas y build aprobados desde la copia. Instalación SQL en base nueva, SMTP real y ensayo del compañero pendientes. [Índice, evidencia y límites](frontend-stage-10.md).
+
+## Destacados de Inicio — pedido adicional del 20/11/2026
+
+Por solicitud explícita del usuario se reemplazó la vista previa de Inicio por Destacados: hasta tres usados disponibles, ordenados por menor kilometraje desde E13 (condition=USED, available=true, sortBy=mileage, sortOrder=asc). Reutiliza VehicleCard por ID, muestra kilometraje y precio real y agrega una etiqueta visual. Es una selección automática relativa al catálogo, no una oferta ni una comparación de precio de mercado; no modifica el campo legacy featured ni incorpora un control ADMIN. Las publicaciones y categorías inactivas quedan excluidas por la API pública. Se verificó respuesta HTTP local, 46 pruebas frontend aprobadas y build aprobado.

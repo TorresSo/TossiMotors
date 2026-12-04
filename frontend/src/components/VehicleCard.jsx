@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
 import VehicleImage from './VehicleImage.jsx';
 import { conditionLabel, formatPrice, vehicleUrl } from '../lib/catalog.js';
-export default function VehicleCard({ vehicle, catalogSearch = '' }) {
-  return <article className="vehicle-card" data-vehicle-id={vehicle.id}>
+export default function VehicleCard({ vehicle, catalogSearch = '', highlighted = false }) {
+  return <article className={`vehicle-card${highlighted ? ' vehicle-card-highlighted' : ''}`} data-vehicle-id={vehicle.id}>
     <Link className="card-image-link" to={vehicleUrl(vehicle.id, catalogSearch)} aria-label={`Ver ${vehicle.name}`}>
       <VehicleImage src={vehicle.images[0]?.imageUrl} name={vehicle.name} /><span className="condition-tag">{conditionLabel(vehicle.condition)}</span>
     </Link>

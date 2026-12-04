@@ -211,3 +211,22 @@ textarea { display: block; resize: vertical; min-height: 140px; width: 100%; fon
 @media(max-width: 900px) { .admin-shell { grid-template-columns: 1fr; } .admin-heading .account-links { flex-direction: row; } .vehicle-form-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media(max-width: 560px) { .vehicle-form-grid { grid-template-columns: 1fr; } .admin-vehicle-row { grid-template-columns: 85px minmax(0,1fr); gap: 12px; align-items: start; } .admin-vehicle-row > a { grid-column: 2; } .vehicle-actions button { margin: 8px 8px 0 0; } }
 .admin-heading .account-links a.active { background: #0878f9; border-radius: 6px; padding: 8px; }
+
+.vehicle-card-highlighted { border: 1px solid #b6d4fc; box-shadow: 0 6px 22px rgb(20 70 130 / 9%); }
+.highlight-label { display: inline-block; background: #eaf3ff; color: #1558a6; font-size: .78rem; font-weight: 700; padding: 5px 9px; border-radius: 5px; margin-bottom: 12px; }
+
+.query-management { margin-top: 28px; border-top: 1px solid #dce2e8; }
+.query-reply { padding: 28px 0; }
+.query-reply h2, .query-tracking h2 { margin-top: 0; }
+.reply-recipient { overflow-wrap: anywhere; }
+.query-reply label { display: block; font-weight: 600; margin: 20px 0 8px; }
+.query-reply textarea { width: 100%; min-height: 170px; resize: vertical; padding: 14px; border: 1px solid #c9d5e3; border-radius: 8px; font: inherit; line-height: 1.6; }
+.reply-buttons { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+.query-tracking { background: #f5f8fc; padding: 24px; border-radius: 12px; }
+.query-status-form { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 10px 16px; align-items: center; }
+.query-status-form label { grid-column: 1/-1; font-weight: 600; }
+.query-status-form select { width: 100%; }
+.query-delete { border-top: 1px solid #dce2e8; margin-top: 24px; padding-top: 20px; }
+.query-delete > button { color: #a32e34; background: transparent; border-color: #e5c8cb; }
+.query-delete [role="region"] button { margin: 8px 12px 0 0; }
+@media(max-width:560px) { .query-status-form { grid-template-columns: 1fr; } .reply-buttons > * { width: 100%; text-align: center; } .query-tracking { padding: 18px; } }

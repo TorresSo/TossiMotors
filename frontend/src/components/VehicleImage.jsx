@@ -20,6 +20,6 @@ export default function VehicleImage({ src, name, eager = false }) {
     {unavailable ? <div role="img" aria-label={`${placeholder ? 'Fotografía pendiente' : 'Fotografía no disponible'} de ${name}`}>
       <svg viewBox="0 0 160 64" fill="none" aria-hidden="true"><path d="M20 42 27 22h83l25 20h9v13H14V42h6Zm7-20 13-13h53l17 13M39 22h70M51 9l-5 13M88 9l7 13" stroke="currentColor" strokeWidth="2"/><circle cx="39" cy="53" r="9" fill="currentColor"/><circle cx="119" cy="53" r="9" fill="currentColor"/></svg>
       <span>{placeholder ? 'Fotografía de la unidad pendiente' : 'Fotografía no disponible'}</span>
-    </div> : <><img src={imageSource} alt={`${name}${illustrative ? ', imagen ilustrativa' : ''}`} loading={eager ? 'eager' : 'lazy'} onError={() => setFailedSource(imageSource)} />{illustrative && <span className="photo-disclaimer">Foto ilustrativa</span>}</>}
+    </div> : <><img src={imageSource} alt={`${name}${illustrative ? ', imagen ilustrativa' : ''}`} loading={eager ? 'eager' : 'lazy'} onError={() => setFailedSource(imageSource)} /></>}
   </div>;
 }

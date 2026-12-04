@@ -16,12 +16,13 @@ INSERT dbo.Categories (name, description) VALUES
     (N'SUV', N'Utilitarios deportivos.'),
     (N'Pickup', N'Camionetas con caja de carga.');
 
+-- Descripciones comerciales ficticias para la presentación; no certifican historial de unidades reales.
 -- Precios ficticios de referencia en pesos argentinos para la simulación.
 INSERT dbo.Vehicles (categoryId, brand, model, version, year, [condition], price, description, fuelType, transmission, mileage)
 SELECT c.id, v.brand, v.model, v.version, v.year, v.[condition], v.price,
        CONCAT(v.brand, N' ', v.model, N' ', v.version, N' ', v.year, N'. ',
-              CASE WHEN v.[condition] = N'USED' THEN N'Una opción usada para conocer en nuestra concesionaria. Consultanos para coordinar una visita.'
-                   ELSE N'Una opción 0 km para estrenar. Consultanos para conocer disponibilidad y coordinar una visita.' END),
+              CASE WHEN v.[condition] = N'USED' THEN CONCAT(v.mileage, N' km. ', CASE WHEN v.mileage <= 30000 THEN N'Único dueño, uso particular y muy buen estado general. Interior cuidado y mantenimiento al día. ' ELSE N'Unidad de uso particular, bien cuidada y con mantenimiento al día. Una opción para disfrutar todos los días. ' END, N'Coordiná una visita para conocerla y consultar las condiciones de compra.')
+                   ELSE N'0 km para estrenar. Conocé esta versión y elegí tu próximo vehículo con asesoramiento personalizado. Consultanos por disponibilidad y condiciones de entrega.' END),
        v.fuelType, v.transmission, v.mileage
 FROM (VALUES
  (N'Hatchback', N'Toyota', N'Yaris', N'XS', 2026, N'ZERO_KM', 28000000.00, N'Nafta', N'Manual', 0),

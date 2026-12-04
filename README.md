@@ -1,5 +1,7 @@
 # Tossi Motors — backend, frontend y SQL Server
 
+Para instalar desde este repositorio en otra computadora, seguí [Instalar desde GitHub](docs/entrega-github.md). El backend está en esta raíz y el frontend en `frontend/`. El [índice de entrega](docs/entrega-2-indice.md) reúne la documentación solicitada.
+
 Backend de una concesionaria: Node.js >=22, Express 5, JavaScript CommonJS, SQL Server, Sequelize 6 y tedious. Incluye autenticación, perfil, categorías, vehículos con galería por URL, información institucional y consultas. Expone 31 operaciones (H01 y E01–E30); incluye frontend React/Vite en `frontend/`.
 
 El [checklist de entrega](docs/first-delivery-checklist.md) distingue lo comprobado y lo pendiente. La instalación SQL y las cuatro suites de integración pasaron sobre `TossiMotors_tpo_test`; la recepción SMTP y el recorrido manual de Postman todavía requieren ensayo.
